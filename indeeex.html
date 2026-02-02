@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just for You ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at bottom, #2a001a, #000);
+      font-family: 'Inter', sans-serif;
+      color: white;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.985);
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    /* Fade-out */
+    body.fade-out{
+      opacity: 0;
+      transform: scale(0.98);
+      transition: all 0.55s ease;
+    }
+
+    /* Floating hearts */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 95, 162, 0.35));
+    }
+
+    /* Soft sparkle */
+    .glow {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(255,95,162,0.12), transparent 50%),
+                  radial-gradient(circle at 70% 70%, rgba(255,255,255,0.05), transparent 55%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+      max-width: 440px;
+      padding: 22px;
+    }
+
+    .icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: radial-gradient(circle, rgba(255,95,162,0.42), rgba(255,95,162,0.14));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 35px rgba(255,95,162,0.35);
+    }
+
+    .icon span {
+      font-size: 1.9rem;
+      color: #ff7abf;
+      animation: pulse 1.8s infinite;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.4rem;
+      color: #ff5fa2;
+      margin: 8px 0 6px;
+      text-shadow: 0 0 14px rgba(255,95,162,0.35);
+      line-height: 1;
+    }
+
+    .subtitle {
+      opacity: 0.78;
+      margin-bottom: 22px;
+      font-weight: 300;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border-radius: 26px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 40px rgba(255,80,160,0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    .reveal {
+      position: relative;
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 0;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.28s ease;
+      user-select: none;
+    }
+
+    .reveal:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-1px);
+    }
+
+    .reveal:active {
+      transform: scale(0.99);
+    }
+
+    .reveal .heartIcon {
+      font-size: 1.45rem;
+      color: #ff7abf;
+      animation: pulse 1.8s infinite;
+      transition: opacity 0.25s ease;
+      display: inline-block;
+    }
+
+    .reveal .text {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.4s ease;
+      padding: 0 14px;
+      text-align: center;
+      font-weight: 400;
+      color: rgba(255,255,255,0.96);
+    }
+
+    .reveal.revealed {
+      cursor: default;
+      background: rgba(255,255,255,0.14);
+      box-shadow: 0 0 20px rgba(255,95,162,0.22);
+      transform: scale(1.02);
+    }
+
+    .reveal.revealed .heartIcon {
+      opacity: 0;
+      animation: none;
+    }
+
+    .reveal.revealed .text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 42px;
+      border-radius: 44px;
+      background: linear-gradient(135deg, #ff5fa2, #ff2f7a);
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 12px 35px rgba(255,80,160,0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn:active { transform: scale(0.99); }
+
+    .footerHint{
+      margin-top: 14px;
+      opacity: 0.65;
+      font-size: 0.92rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) translateX(0) rotate(0deg); }
+      to   { transform: translateY(-110vh) translateX(40px) rotate(25deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="glow"></div>
+
+  <div class="center">
+    <div class="icon"><span>❤</span></div>
+
+    <h1>Just for You</h1>
+    <div class="subtitle">Tap each heart to reveal something I feel… 🥺✨</div>
+
+    <div class="card">
+
+      <div class="reveal" data-text="I’m sorry if I annoyed you even a little 😞🥺">
+        <span class="heartIcon">♡</span>
+        <span class="text"></span>
+      </div>
+
+      <div class="reveal" data-text="I’m really, really sorry if I disturbed you 😭💗">
+        <span class="heartIcon">♡</span>
+        <span class="text"></span>
+      </div>
+
+      <div class="reveal" data-text="If I had to choose a song to describe you, it would be ‘Taaron Se’ 🌸✨">
+        <span class="heartIcon">♡</span>
+        <span class="text"></span>
+      </div>
+
+      <div class="reveal" data-text="Even your small smile can fix my whole day 🫶🥹">
+        <span class="heartIcon">♡</span>
+        <span class="text"></span>
+      </div>
+
+      <div class="reveal" data-text="You are not just special… you are my favourite feeling 💖">
+        <span class="heartIcon">♡</span>
+        <span class="text"></span>
+      </div>
+
+      <a href="note.html" class="btn" onclick="goNext(event)">
+        See more →
+      </a>
+
+      <div class="footerHint">Made with love 💕</div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth fade-out navigation
+    function goNext(e) {
+      e.preventDefault();
+      document.body.classList.add("fade-out");
+      setTimeout(() => {
+        window.location.href = "note.html";
+      }, 550);
+    }
+
+    // Reveal text on tap
+    document.querySelectorAll(".reveal").forEach(item => {
+      item.addEventListener("click", () => {
+        if (item.classList.contains("revealed")) return;
+        const text = item.getAttribute("data-text");
+        item.querySelector(".text").textContent = text;
+        item.classList.add("revealed");
+      });
+    });
+
+    // Floating hearts generator
+    const heartsBox = document.getElementById("hearts");
+    const heartSymbols = ["❤","♡","♥","💗","💖"];
+
+    function createHeart() {
+      const s = document.createElement("div");
+      s.className = "heart";
+      s.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+      const left = Math.random() * 100;
+      const size = 14 + Math.random() * 18;
+      const duration = 5 + Math.random() * 6;
+
+      s.style.left = left + "vw";
+      s.style.fontSize = size + "px";
+      s.style.animationDuration = duration + "s";
+      s.style.opacity = (0.15 + Math.random() * 0.35).toFixed(2);
+
+      heartsBox.appendChild(s);
+
+      setTimeout(() => s.remove(), duration * 1000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
